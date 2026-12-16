@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financiera ProEmpresa · Créditos y ahorros para emprendedores del Perú</title>
+<meta name="description" content="Créditos para tu negocio y tu consumo, cuentas de ahorro, depósitos a plazo fijo y seguros. Simula tu crédito en línea con Financiera ProEmpresa.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/v3/hero.webp">
+<style>
+:root{
+  --verde-900:#0f3d22;--verde-700:#1b6b38;--verde-600:#227743;--verde-100:#e6f2ea;
+  --lima:#d6e021;--lima-200:#f2f5b8;--tinta:#16211b;--gris:#56625a;--linea:#dbe3dd;--fondo:#f7f8f3;--blanco:#fff;
+  --r-s:8px;--r-m:16px;--r-l:28px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  --sombra:0 1px 2px rgba(15,61,34,.06),0 12px 32px -12px rgba(15,61,34,.22);
+  --t-h1:clamp(2.4rem,5.2vw,4.4rem);--t-h2:clamp(1.8rem,3.4vw,2.75rem);--t-h3:1.375rem;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif;color:var(--tinta);background:var(--fondo);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:Outfit,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.02em}
+h1{font-size:var(--t-h1)}h2{font-size:var(--t-h2)}h3{font-size:var(--t-h3);line-height:1.25}
+.wrap{width:min(1280px,100% - 2*var(--s5));margin-inline:auto}
+.eyebrow{font:600 .8125rem/1 Figtree;letter-spacing:.12em;text-transform:uppercase;color:var(--verde-700)}
+:focus-visible{outline:3px solid var(--verde-600);outline-offset:3px;border-radius:6px}
+.saltar{position:absolute;left:-999px;top:8px;background:var(--tinta);color:#fff;padding:12px 16px;z-index:99;border-radius:8px}.saltar:focus{left:8px}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 1rem Figtree;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,background-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:var(--verde-600);color:#fff}.btn-p:hover{background:var(--verde-700)}
+.btn-l{background:var(--lima);color:var(--verde-900)}
+.btn-o{border-color:currentColor;background:transparent}
+.btn svg{width:18px;height:18px}
+
+/* Barra superior */
+.top{background:var(--verde-900);color:#dfeee4;font-size:.875rem}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:40px;gap:16px}
+.seg{display:flex;gap:4px}
+.seg a{padding:8px 14px;text-decoration:none;border-radius:999px}
+.seg a[aria-current]{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+.top .der{display:flex;gap:20px}.top .der a{text-decoration:none}.top .der a:hover{text-decoration:underline}
+
+header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--linea)}
+header.nav .wrap{display:flex;align-items:center;gap:var(--s6);min-height:76px}
+.logo img{width:168px;height:40px;object-fit:contain}
+.menu{display:flex;gap:4px;list-style:none;padding:0;margin-right:auto}
+.menu>li{position:relative}
+.menu>li>button{font:600 1rem Figtree;background:none;border:0;padding:12px 14px;border-radius:10px;cursor:pointer;color:var(--tinta);display:flex;gap:6px;align-items:center;min-height:44px}
+.menu>li>button:hover,.menu>li>button[aria-expanded=true]{background:var(--verde-100)}
+.menu>li>button::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+.panel{position:absolute;top:calc(100% + 10px);left:0;background:#fff;border-radius:var(--r-m);box-shadow:var(--sombra);border:1px solid var(--linea);padding:var(--s5);display:none;grid-template-columns:repeat(var(--c,2),minmax(190px,1fr));gap:var(--s5);width:max-content;max-width:min(720px,90vw)}
+.panel.abierto{display:grid}
+.panel h4{font:600 .75rem Figtree;text-transform:uppercase;letter-spacing:.1em;color:var(--gris);margin-bottom:8px}
+.panel a{display:block;padding:8px 10px;margin-inline:-10px;border-radius:8px;text-decoration:none}
+.panel a:hover{background:var(--verde-100);color:var(--verde-700)}
+.acciones{display:flex;gap:12px;align-items:center}
+.hamb{display:none;background:none;border:0;width:48px;height:48px;cursor:pointer}
+.hamb span,.hamb span::before,.hamb span::after{display:block;width:24px;height:2px;background:var(--tinta);position:relative;margin:auto}
+.hamb span::before,.hamb span::after{content:"";position:absolute}.hamb span::before{top:-7px}.hamb span::after{top:7px}
+
+/* Hero */
+.hero{position:relative;padding:var(--s7) 0 var(--s9);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s7);align-items:center}
+.hero h1 em{font-style:normal;color:var(--verde-600);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.06em;height:.28em;background:var(--lima);z-index:-1;border-radius:4px;transform-origin:left;animation:subraya .7s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes subraya{from{transform:scaleX(0)}}
+.hero p.lead{font-size:1.25rem;color:var(--gris);max-width:34ch;margin:var(--s5) 0 var(--s6)}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.confianza{display:flex;gap:var(--s6);margin-top:var(--s7);flex-wrap:wrap}
+.confianza b{display:block;font:700 1.75rem Outfit;color:var(--verde-700)}
+.confianza span{font-size:.9375rem;color:var(--gris)}
+.foto-hero{position:relative;border-radius:var(--r-l);overflow:hidden;aspect-ratio:4/5;box-shadow:var(--sombra)}
+.foto-hero img{width:100%;height:100%;object-fit:cover;object-position:12% 50%}
+.mano{position:absolute;right:-40px;top:-30px;width:180px;opacity:.9;pointer-events:none}
+.sim{position:absolute;left:-56px;bottom:32px;width:min(360px,85%);background:#fff;border-radius:var(--r-m);padding:var(--s5);box-shadow:var(--sombra)}
+.sim h2{font-size:1.25rem;margin-bottom:var(--s4)}
+.campo{margin-bottom:var(--s4)}
+.campo label{display:flex;justify-content:space-between;font-weight:600;font-size:.9375rem;margin-bottom:6px}
+.campo output{color:var(--verde-700);font-family:Outfit}
+input[type=range]{width:100%;accent-color:var(--verde-600);height:28px}
+.cuota{display:flex;justify-content:space-between;align-items:end;background:var(--verde-100);border-radius:var(--r-s);padding:12px 14px;margin-bottom:var(--s4)}
+.cuota strong{font:700 1.75rem Outfit;color:var(--verde-900);white-space:nowrap}
+.nota{font-size:.75rem;color:var(--gris);margin-top:10px;line-height:1.4}
+
+/* Campaña */
+.campana{background:var(--verde-900);color:#fff;border-radius:var(--r-l);padding:var(--s6) var(--s7);display:grid;grid-template-columns:auto 1fr auto;gap:var(--s6);align-items:center;margin-top:calc(-1*var(--s8));position:relative;z-index:2;overflow:hidden}
+.campana .sello{width:92px;height:92px;border-radius:50%;background:var(--lima);color:var(--verde-900);display:grid;place-items:center;text-align:center;font:700 .8rem/1.1 Outfit;transform:rotate(-8deg)}
+.campana h2{font-size:clamp(1.4rem,2.4vw,2rem)}
+.campana p{color:#cfe3d6;margin-top:6px}
+
+section{padding:var(--s9) 0}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:var(--s5);margin-bottom:var(--s7);flex-wrap:wrap}
+.cab p{max-width:52ch;color:var(--gris);margin-top:var(--s3)}
+
+/* Bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(240px,auto);gap:var(--s4)}
+.tile{position:relative;border-radius:var(--r-l);overflow:hidden;background:#fff;border:1px solid var(--linea);padding:var(--s6);display:flex;flex-direction:column;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.tile:hover{transform:translateY(-4px);box-shadow:var(--sombra)}
+.tile p{color:var(--gris);margin-top:8px;max-width:40ch}
+.tile .ir{margin-top:auto;padding-top:var(--s5);font-weight:600;color:var(--verde-700);display:flex;align-items:center;gap:8px}
+.tile .ir::after{content:"→";transition:transform .2s}.tile:hover .ir::after{transform:translateX(4px)}
+.tile.foto{color:#fff;border:0;justify-content:flex-end;min-height:420px}
+.tile.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile.foto:hover img{transform:scale(1.04)}
+.tile.foto::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,40,22,0) 25%,rgba(10,40,22,.55) 55%,rgba(10,40,22,.92));z-index:1}
+.tile.foto>*:not(img){position:relative;z-index:2}
+.tile.foto p{color:#e3efe7}.tile.foto .ir{color:var(--lima);margin-top:0}
+.tile.foto>.eyebrow{margin-top:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:var(--s4)}
+.chip{font-size:.8125rem;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px)}
+.tile:not(.foto) .chip{background:var(--verde-100);color:var(--verde-700)}
+.t-lima{background:var(--lima)}.t-lima p{color:#33401e}.t-lima .ir{color:var(--verde-900)}
+.c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}.c8{grid-column:span 8}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--verde-100);display:grid;place-items:center;margin-bottom:var(--s4)}
+.t-lima .ico{background:rgba(255,255,255,.55)}
+.ico svg{width:26px;height:26px;stroke:var(--verde-700);fill:none;stroke-width:1.8}
+
+/* App */
+.app{background:#fff}
+.app-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s8);align-items:center}
+.app-foto{position:relative;border-radius:var(--r-l);overflow:hidden;aspect-ratio:1000/747}
+.app-foto img{width:100%;height:100%;object-fit:cover}
+.pantalla{position:absolute;left:42.8%;top:27.4%;width:16.4%;height:40%;background:linear-gradient(160deg,var(--verde-600),var(--verde-900));border-radius:6px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6%;padding:10%}
+.pantalla i{display:block;width:100%;height:9%;border-radius:4px;background:rgba(255,255,255,.25)}.pantalla i:first-child{background:var(--lima);height:16%}
+.lista-check{list-style:none;padding:0;margin:var(--s5) 0 var(--s6);display:grid;gap:var(--s3)}
+.lista-check li{display:flex;gap:12px}
+.lista-check li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--lima) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f3d22' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:2px}
+
+/* Tipo de cambio + utilidades */
+.util{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
+.u{background:#fff;border:1px solid var(--linea);border-radius:var(--r-m);padding:var(--s6);text-decoration:none}
+.u:hover{border-color:var(--verde-600)}
+.fx{display:flex;gap:var(--s5);margin-top:var(--s4)}
+.fx div{flex:1;background:var(--fondo);border-radius:var(--r-s);padding:12px}
+.fx small{color:var(--gris);display:block}.fx b{font:700 1.5rem Outfit}
+
+/* Cierre */
+.cierre{background:var(--verde-600);color:#fff;border-radius:var(--r-l);padding:var(--s8);display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s7);align-items:center;position:relative;overflow:hidden}
+.cierre p{color:#dcefe2;margin:var(--s4) 0 var(--s5);max-width:44ch}
+.horario{background:rgba(255,255,255,.1);border-radius:var(--r-m);padding:var(--s5)}
+.horario h3{font-size:1.125rem;margin-bottom:var(--s3)}
+.horario dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:.9375rem}
+.horario dt{color:#bfe0cb}
+
+footer{background:var(--verde-900);color:#cfe3d6;padding:var(--s8) 0 var(--s6);margin-top:var(--s9);font-size:.9375rem}
+.f-grid{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:var(--s6)}
+footer h2{font:600 .8125rem Figtree;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:var(--s4)}
+footer ul{list-style:none;padding:0;display:grid;gap:4px}
+footer ul a{text-decoration:none;display:inline-block;padding:6px 0}footer ul a:hover{color:#fff;text-decoration:underline}
+.f-logo{background:#fff;border-radius:12px;padding:10px 14px;display:inline-block;margin-bottom:var(--s4)}
+.redes{display:flex;gap:8px;margin-top:var(--s4)}
+.redes a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font:600 .8rem Figtree;text-decoration:none}
+.legal{border-top:1px solid rgba(255,255,255,.15);margin-top:var(--s7);padding-top:var(--s5);display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;font-size:.8125rem}
+.reclamo{display:inline-flex;gap:8px;align-items:center;background:#fff;color:var(--tinta);padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+
+.revela{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.revela.ver{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .menu{display:none}.hamb{display:block}.top .der{display:none}
+  .menu.movil{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#fff;padding:16px 24px 24px;border-bottom:1px solid var(--linea);max-height:80vh;overflow:auto}
+  .menu.movil .panel{position:static;box-shadow:none;border:0;padding:8px 14px;grid-template-columns:1fr;width:auto;max-width:none}
+  .hero-grid,.app-grid,.cierre{grid-template-columns:1fr}
+  .sim{position:relative;left:auto;bottom:auto;width:auto;margin:-80px 16px 0}
+  .foto-hero{aspect-ratio:4/3}.mano{display:none}
+  .c7,.c5,.c4,.c8{grid-column:span 12}
+  .util{grid-template-columns:1fr}.f-grid{grid-template-columns:1fr 1fr}
+  .campana{grid-template-columns:1fr;margin-top:0;padding:var(--s6)}
+}
+@media (max-width:560px){
+  .acciones .btn-o{display:none}.f-grid{grid-template-columns:1fr}
+  section{padding:var(--s8) 0}.cierre{padding:var(--s6)}.hero{padding-bottom:var(--s8)}
+  .logo img{width:140px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:opacity .2s!important}.revela{transform:none}}
+
+/* ===== v3: retratos de estudio recortados (estilo publicitario) ===== */
+.escena{position:relative;aspect-ratio:4/5;border-radius:var(--r-l);background:var(--lima);overflow:hidden}
+.escena::before{content:"";position:absolute;width:115%;aspect-ratio:1;left:-8%;top:18%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#f4f8b0,#e3ea5a 70%)}
+.escena img{position:absolute;bottom:0;left:50%;transform:translateX(-46%);height:94%;width:auto;max-width:none}
+.badge{position:absolute;z-index:3;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:var(--sombra);display:flex;gap:10px;align-items:center;font-size:.875rem;line-height:1.25;animation:flota 5s ease-in-out infinite}
+.badge b{display:block;font:700 1.0625rem Outfit;color:var(--verde-900)}
+.badge i{width:34px;height:34px;border-radius:50%;background:var(--verde-600);display:grid;place-items:center;flex:none}
+.badge i svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:3}
+.badge.b1{right:16px;top:22%}.badge.b2{right:28px;top:44%;animation-delay:-2.5s}
+@keyframes flota{50%{transform:translateY(-6px)}}
+.foto-hero,.mano{display:none}
+
+.campana{grid-template-columns:1fr auto 240px;padding-right:0;overflow:visible;margin-top:calc(-1*var(--s8))}
+.campana .pers-n{align-self:end;height:300px;margin:-90px 0 calc(-1*var(--s6)) 0;width:auto}
+.campana .sello{display:none}
+
+.tile.pers{border:0;min-height:340px;padding-right:46%}
+.tile.pers img{position:absolute;right:0;bottom:0;height:96%;width:auto;max-width:56%;object-fit:contain;object-position:bottom right;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-origin:bottom center}
+.tile.pers:hover img{transform:scale(1.04)}
+.tile.pers .ir{margin-top:auto}
+.bg-verde{background:#dcefe2}.bg-lima{background:var(--lima-200)}.bg-crema{background:#fbf1dc}
+.bg-oscuro{background:var(--verde-900);color:#fff}.bg-oscuro p{color:#cfe3d6}.bg-oscuro .ir{color:var(--lima)}.bg-oscuro .eyebrow{color:var(--lima)}
+.bg-oscuro .chip{background:rgba(255,255,255,.12)!important;color:#fff!important}
+.bento .c3{grid-column:span 3}
+
+.app{background:var(--fondo)}
+.app-escena{position:relative;background:var(--verde-600);border-radius:var(--r-l);min-height:520px;overflow:hidden}
+.app-escena::before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:var(--lima);right:-22%;bottom:-30%;opacity:.95}
+.app-escena .vend{position:absolute;bottom:0;right:-2%;height:92%;width:auto;z-index:1}
+.telefono{position:absolute;z-index:2;left:8%;top:9%;width:240px;aspect-ratio:9/18.5;background:#111;border-radius:36px;padding:9px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);transform:rotate(-6deg)}
+.tel-p{background:#fff;border-radius:28px;height:100%;overflow:hidden;font-size:11px;line-height:1.3;display:flex;flex-direction:column}
+.tel-h{background:var(--verde-700);color:#fff;padding:26px 14px 16px}
+.tel-h small{opacity:.8}.tel-h b{display:block;font:700 16px Outfit}
+.tel-c{padding:12px 12px 0;display:grid;gap:8px}
+.tel-c .prod{display:flex;justify-content:space-between;border:1px solid var(--linea);border-radius:10px;padding:9px 10px}
+.tel-c .prod b{display:block;font-size:11.5px}.tel-c .prod span{color:var(--gris)}
+.tel-acc{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:12px;text-align:center;font-size:9.5px}
+.tel-acc i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;background:var(--lima)}
+.tel-acc svg{width:16px;height:16px;stroke:var(--verde-900);fill:none;stroke-width:2.2}
+.tel-promo{margin:0 12px;border-radius:10px;background:var(--verde-100);padding:10px;font-size:10px}
+.tel-promo b{display:block;font-size:11.5px;color:var(--verde-700)}
+@media (max-width:1080px){
+  .escena{aspect-ratio:4/4.2}
+  .campana{grid-template-columns:1fr;padding-right:var(--s6);overflow:hidden;margin-top:var(--s5)}.campana .pers-n{display:none}
+  .tile.pers{padding-right:var(--s6);padding-bottom:300px}
+  .tile.pers img{height:290px;max-width:80%}
+  .bento .c3{grid-column:span 12}
+}
+@media (max-width:560px){
+  .badge.b2{display:none}.badge.b1{top:12px;right:12px}
+  .app-escena{min-height:460px}.telefono{width:190px;left:6%}.app-escena .vend{right:-18%}
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#main">Saltar al contenido</a>
+
+<div class="top"><div class="wrap">
+  <nav class="seg" aria-label="Tipo de cliente"><a href="#" aria-current="page">Personas</a><a href="#">Negocios</a></nav>
+  <div class="der"><a href="#agencias">Encuéntranos</a><a href="#">Tipo de cambio</a><a href="#">Libro de Reclamaciones</a></div>
+</div></div>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#" aria-label="Financiera ProEmpresa, inicio"><img src="img/logo.png" alt="Financiera ProEmpresa" width="404" height="96"></a>
+  <ul class="menu" id="menu">
+    <li><button aria-expanded="false" aria-controls="p1">Créditos</button>
+      <div class="panel" id="p1"><div><h4>Para tu consumo</h4><a href="#">Consumo Directo</a><a href="#">Pro Rapidito</a><a href="#">Descuento por Planilla</a></div><div><h4>Para tu vivienda</h4><a href="#">Pro Construye</a></div></div></li>
+    <li><button aria-expanded="false" aria-controls="p2">Ahorros</button>
+      <div class="panel" id="p2" style="--c:3"><div><h4>Cuentas de ahorro</h4><a href="#">Ahorro Simple</a><a href="#">Ahorro Programado</a><a href="#">Ahorro Infantil</a><a href="#">Ahorro Mujer</a></div><div><h4>Sueldo y CTS</h4><a href="#">Ahorro Sueldo</a><a href="#">CTS</a></div><div><h4>Plazo fijo</h4><a href="#">DPF Interés Periódico</a><a href="#">DPF al Vencimiento</a></div></div></li>
+    <li><button aria-expanded="false" aria-controls="p3">Seguros</button>
+      <div class="panel" id="p3" style="--c:3"><div><h4>Para ti y tu familia</h4><a href="#">Seguro Oncológico</a><a href="#">Seguro Mascotas</a></div><div><h4>Para tus préstamos</h4><a href="#">Seguro ProVida</a><a href="#">Seguro Desgravamen</a><a href="#">Seguro Multirriesgo</a></div><div><h4>Otros</h4><a href="#">SOAT</a></div></div></li>
+    <li><button aria-expanded="false" aria-controls="p4">Servicios</button>
+      <div class="panel" id="p4"><div><h4>Operaciones</h4><a href="#">Tipo de cambio</a><a href="#">Servicios de recaudación</a><a href="#">Canales alternativos</a></div><div><h4>Transferencias</h4><a href="#">Enviar dinero al exterior</a><a href="#">Recibir dinero del exterior</a></div></div></li>
+    <li><button aria-expanded="false" aria-controls="p5">Ayuda</button>
+      <div class="panel" id="p5"><div><h4>Contacto</h4><a href="#">Libro de Reclamaciones</a><a href="#agencias">Encuentra tu agencia</a><a href="#">Canal de denuncias</a></div><div><h4>Más</h4><a href="#">Enlaces de interés</a><a href="#">Venta de adjudicados</a><a href="#app">App ProEmpresa</a></div></div></li>
+  </ul>
+  <div class="acciones">
+    <a class="btn btn-o" href="#">Banca por internet</a>
+    <button class="hamb" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span></button>
+  </div>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <p class="eyebrow">Financiera ProEmpresa · Perú</p>
+    <h1 style="margin-top:16px">Te damos la mano para que tu negocio <em>crezca</em></h1>
+    <p class="lead">Créditos, ahorros y seguros pensados para quienes emprenden. Simula tu cuota en segundos y te llamamos.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-p" href="#simulador">Simula tu crédito <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-o" href="#productos">Ver productos</a>
+    </div>
+    <div class="confianza">
+      <div><b>+25 años</b><span>acompañando emprendedores</span></div>
+      <div><b>Supervisada</b><span>por la SBS (Superintendencia de Banca y Seguros)</span></div>
+    </div>
+  </div>
+  <div style="position:relative">
+    <svg class="mano" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#d6e021" stroke-width="7" stroke-linecap="round"><path d="M20 70 L60 30"/><path d="M32 78 L72 38"/><path d="M44 86 L84 46"/></g></svg>
+    <div class="escena"><img src="img/v3/hero.webp" alt="Emprendedora peruana dueña de una bodega, sonriendo con los brazos cruzados" width="859" height="1400" fetchpriority="high"><div class="badge b1"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i><span><b>¡Crédito aprobado!</b>Rosa · S/ 8,000</span></div><div class="badge b2"><i style="background:var(--lima)"><svg viewBox="0 0 24 24" style="stroke:var(--verde-900)"><path d="M3 17l6-6 4 4 8-8"/></svg></i><span><b>+32 % ventas</b>en su bodega</span></div></div>
+    <form class="sim" id="simulador" aria-labelledby="sim-t" onsubmit="event.preventDefault();this.querySelector('.nota').textContent='¡Listo! Un asesor te contactará pronto (demostración).'">
+      <h2 id="sim-t">¿Cuánto necesitas?</h2>
+      <div class="campo"><label for="monto">Monto <output id="o-monto">S/ 5,000</output></label><input type="range" id="monto" min="500" max="50000" step="500" value="5000"></div>
+      <div class="campo"><label for="plazo">Plazo <output id="o-plazo">12 meses</output></label><input type="range" id="plazo" min="3" max="36" step="1" value="12"></div>
+      <div class="cuota"><span>Cuota mensual aprox.</span><strong id="cuota">S/ 0</strong></div>
+      <button class="btn btn-p" style="width:100%;justify-content:center">Quiero este crédito</button>
+      <p class="nota">Referencial con TEA (Tasa Efectiva Anual) de 45 %. La tasa final depende de tu evaluación.</p>
+    </form>
+  </div>
+</div></section>
+
+<div class="wrap"><aside class="campana revela" aria-label="Campaña Navideña 2026">
+  <div class="sello">Panetón<br>GRATIS</div>
+  <div><h2>Campaña Navideña 2026</h2><p>Solicita tu crédito desde S/ 5,000 y llévate un panetón gratis para compartir en casa.</p></div>
+  <a class="btn btn-l" href="#">Ver bases de la campaña</a>
+  <img class="pers-n" src="img/v3/navidad.webp" alt="" width="835" height="1400" loading="lazy">
+</aside></div>
+
+<section id="productos"><div class="wrap">
+  <div class="cab revela"><div><p class="eyebrow">Productos</p><h2 style="margin-top:12px">Todo lo que tu familia y tu negocio necesitan</h2><p>Elige por lo que quieres lograr: hacer crecer tu negocio, construir tu casa o ahorrar para lo que viene.</p></div></div>
+  <div class="bento">
+    <a class="tile pers bg-verde c7 revela" href="#"><img src="img/v3/negocio.webp" alt="" width="900" height="1400" loading="lazy"><span class="eyebrow">Créditos</span><h3 style="font-size:2rem;margin-top:8px">Capital para trabajar y crecer</h3><p>Consumo Directo, Pro Rapidito y Descuento por Planilla con aprobación ágil.</p><div class="chips"><span class="chip">Desde S/ 500</span><span class="chip">Hasta 36 meses</span></div><span class="ir">Conoce los créditos</span></a>
+    <a class="tile pers bg-lima c5 revela" href="#"><img src="img/v3/vivienda.webp" alt="" width="1095" height="1400" loading="lazy"><span class="eyebrow">Pro Construye</span><h3 style="margin-top:8px">Levanta ese segundo piso</h3><p>Financia la construcción o mejora de tu vivienda.</p><span class="ir">Quiero construir</span></a>
+    <a class="tile pers bg-crema c5 revela" href="#"><img src="img/v3/ahorro.webp" alt="" width="994" height="1400" loading="lazy"><span class="eyebrow">Ahorros</span><h3 style="margin-top:8px">Que tu chanchito crezca</h3><p>Ahorro Simple, Programado, Infantil y Mujer.</p><span class="ir">Abre tu cuenta</span></a>
+    <a class="tile t-lima c4 revela" href="#"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Depósito a plazo fijo</h3><p>Haz crecer tu dinero con interés periódico o al vencimiento. Protegido por el FSD (Fondo de Seguro de Depósitos).</p><span class="ir">Ver tasas</span></a>
+    <a class="tile c3 revela" href="#"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h12l-3-3M20 17H8l3 3"/></svg></div><h3>Sueldo y CTS</h3><p>Recibe tu sueldo y protege tu CTS (Compensación por Tiempo de Servicios).</p><span class="ir">Conoce más</span></a>
+    <a class="tile pers bg-oscuro c8 revela" href="#"><img src="img/v3/seguro.webp" alt="" width="1100" height="1266" loading="lazy"><span class="eyebrow">Seguros</span><h3 style="font-size:2rem;margin-top:8px">Cuida a los que más quieres</h3><p>Con ProVida te damos la mano en los momentos más difíciles.</p><div class="chips"><span class="chip">ProVida</span><span class="chip">Oncológico</span><span class="chip">Mascotas</span><span class="chip">SOAT</span></div><span class="ir">Elige tu seguro</span></a>
+    <a class="tile c4 revela" href="#"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Transferencias al exterior</h3><p>Envía y recibe dinero entre el Perú y el mundo.</p><span class="ir">Enviar o recibir</span></a>
+  </div>
+</div></section>
+
+<section class="app" id="app"><div class="wrap app-grid">
+  <div class="app-escena revela" role="img" aria-label="Vendedora de mercado de Cusco junto a la App ProEmpresa">
+    <img class="vend" src="img/v3/app.webp" alt="" width="1015" height="1400" loading="lazy">
+    <div class="telefono" aria-hidden="true"><div class="tel-p">
+      <div class="tel-h"><small>Buenos días,</small><b>Hola, Rosa</b></div>
+      <div class="tel-c">
+        <div class="prod"><span><b>Ahorro Simple</b>**** 4521</span><b>S/ ••••</b></div>
+        <div class="prod"><span><b>Crédito Consumo</b>Próxima cuota 05 ene</span><b>S/ 507</b></div>
+      </div>
+      <div class="tel-acc">
+        <span><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></i>Pagar cuota</span>
+        <span><i><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z"/></svg></i>Pagar QR</span>
+        <span><i><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/></svg></i>Servicios</span>
+        <span><i><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></i>Transferir</span>
+      </div>
+      <div class="tel-promo"><b>Campaña Navideña</b>Pide tu crédito y llévate un panetón</div>
+    </div></div>
+  </div>
+  <div class="revela">
+    <p class="eyebrow">#MásConectadosQueNunca</p>
+    <h2 style="margin-top:12px">Tu financiera, en el bolsillo</h2>
+    <ul class="lista-check">
+      <li>Consulta tus saldos y cuotas sin ir a la agencia.</li>
+      <li>Paga tu crédito con Yape, Kasnet y agentes cercanos.</li>
+      <li>Transfiere y revisa tus movimientos las 24 horas.</li>
+    </ul>
+    <div class="hero-ctas"><a class="btn btn-p" href="#">Descargar la app</a><a class="btn btn-o" href="#">Canales de pago</a></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="util">
+    <div class="u revela"><h3>Tipo de cambio hoy</h3><div class="fx"><div><small>Compra</small><b>3.71</b></div><div><small>Venta</small><b>3.78</b></div></div><p class="nota">Valores de ejemplo para la demostración.</p></div>
+    <a class="u revela" href="#" id="agencias"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Ubica tu agencia</h3><p class="nota" style="font-size:1rem">Encuentra tu agencia o EDN (Espacio de Negocios) más cercana.</p></a>
+    <a class="u revela" href="#"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></div><h3>¿Necesitas ayuda?</h3><p class="nota" style="font-size:1rem">Central telefónica, canal de denuncias y enlaces de interés.</p></a>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="cierre revela">
+  <div><h2>Tu próximo paso empieza con una cuota que puedas pagar</h2><p>Simula en línea o acércate a una de nuestras agencias. Un asesor te acompaña de principio a fin.</p><a class="btn btn-l" href="#simulador">Simula tu crédito</a></div>
+  <div class="horario"><h3>Horario de atención</h3><dl><dt>Lunes a viernes</dt><dd>9:00 a. m. – 6:00 p. m.</dd><dt>Sábados</dt><dd>9:00 a. m. – 1:00 p. m.</dd><dt>Pichari (L–V)</dt><dd>8:30 a. m. – 5:30 p. m.</dd><dt>Pichari (sáb.)</dt><dd>8:30 a. m. – 1:00 p. m.</dd></dl></div>
+</div></div>
+</main>
+
+<footer><div class="wrap">
+  <div class="f-grid">
+    <div><span class="f-logo"><img src="img/logo.png" alt="Financiera ProEmpresa" width="404" height="96" style="width:150px;height:auto" loading="lazy"></span><p>Av. Aviación 2431, San Borja, Lima 41, Perú.</p><div class="redes" aria-label="Redes sociales"><a href="#" aria-label="Facebook">Fb</a><a href="#" aria-label="Instagram">Ig</a><a href="#" aria-label="TikTok">Tk</a><a href="#" aria-label="LinkedIn">In</a></div></div>
+    <div><h2>Financiera ProEmpresa</h2><ul><li><a href="#">¿Quiénes somos?</a></li><li><a href="#">Trabaja con nosotros</a></li><li><a href="#">Listado de agencias</a></li><li><a href="#">Gestión de Desempeño Social</a></li><li><a href="#">Bases de campañas</a></li></ul></div>
+    <div><h2>Gobierno corporativo</h2><ul><li><a href="#">Nuestro directorio</a></li><li><a href="#">Información financiera</a></li><li><a href="#">Memorias y reportes anuales</a></li><li><a href="#">Relación con inversionistas</a></li><li><a href="#">Portal SMV</a></li><li><a href="#">Código de Buen Gobierno</a></li></ul></div>
+    <div><h2>Transparencia</h2><ul><li><a href="#">Tasas, tarifas y contratos</a></li><li><a href="#">Política de privacidad</a></li><li><a href="#">Derechos ARCO</a></li><li><a href="#">Endoso de Seguro de Desgravamen</a></li><li><a href="#">Derecho de arrepentimiento</a></li><li><a href="#">Política de cookies</a></li><li><a href="#">Activos transferidos al FSD</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Financiera ProEmpresa · Todos los derechos reservados</span><a class="reclamo" href="#">📖 Libro de Reclamaciones</a></div>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),fmt=n=>'S/ '+Math.round(n).toLocaleString('en-US');
+function calc(){const P=+$('#monto').value,n=+$('#plazo').value,i=Math.pow(1.45,1/12)-1;
+  $('#o-monto').textContent=fmt(P);$('#o-plazo').textContent=n+' meses';$('#cuota').textContent=fmt(P*i/(1-Math.pow(1+i,-n)));}
+['#monto','#plazo'].forEach(s=>$(s).addEventListener('input',calc));calc();
+// Menú por clic (no depende de hover)
+document.querySelectorAll('.menu>li>button').forEach(b=>b.addEventListener('click',e=>{
+  const ab=b.getAttribute('aria-expanded')==='true';
+  document.querySelectorAll('.menu>li>button').forEach(o=>{o.setAttribute('aria-expanded','false');o.nextElementSibling.classList.remove('abierto')});
+  if(!ab){b.setAttribute('aria-expanded','true');b.nextElementSibling.classList.add('abierto')}e.stopPropagation();}));
+document.addEventListener('click',e=>{if(!e.target.closest('.menu'))document.querySelectorAll('.menu>li>button').forEach(o=>{o.setAttribute('aria-expanded','false');o.nextElementSibling.classList.remove('abierto')})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.panel.abierto').forEach(p=>{p.classList.remove('abierto');p.previousElementSibling.setAttribute('aria-expanded','false');p.previousElementSibling.focus()})});
+const h=$('.hamb');h.addEventListener('click',()=>{const a=h.getAttribute('aria-expanded')!=='true';h.setAttribute('aria-expanded',a);$('#menu').classList.toggle('movil',a)});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('ver');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.revela').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
